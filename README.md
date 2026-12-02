@@ -1,23 +1,13 @@
 # Country Explorer API — Express Proxy
 
-A small Express 5 API that retrieves country data from the REST Countries service, normalizes the response and exposes search, region-filtering and pagination to the frontend.
+A small Express 5 API that retrieves country data from REST Countries, normalizes the response, and exposes search, region filtering, and pagination to the companion frontend.
 
 ## Endpoints
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/countries` | List countries with `page`, `limit`, `search` and `region` query parameters |
+| GET | `/api/countries` | List countries with `page`, `limit`, `search`, and `region` query parameters |
 | GET | `/api/countries/:name` | Retrieve details for a country by name |
-
-The API maps country names, flags, regions, capitals, populations, languages, currencies, borders and area into a frontend-friendly response.
-
-## Stack
-
-- Node.js
-- Express 5
-- Axios
-- REST Countries API
-- dotenv
 
 ## Run locally
 
@@ -29,15 +19,14 @@ cp .env.example .env
 npm run dev
 ```
 
-The API listens on port `5000` by default.
+The API defaults to port `5000`. Configure `CLIENT_URL` with the browser origin allowed to call the API; local Vite development uses `http://localhost:5173`.
 
 ## Environment
 
 | Variable | Purpose |
 | --- | --- |
 | `PORT` | API port (defaults to 5000) |
-
-No database or JWT secret is required by the current implementation.
+| `CLIENT_URL` | Single allowed frontend origin for CORS |
 
 ## Scripts
 
